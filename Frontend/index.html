@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control y Seguimiento - CORNARE</title>
+    <link rel="icon" type="image/x-icon" href="img/logo_ico.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div id="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <img src="img/logo.png" alt="CORNARE Logo" class="logo" />
+                </div>
+                <button class="toggle-btn" id="toggle-sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="user-profile">
+                <div class="avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-info">
+                    <h4 id="user-name">oarangog@gmail.com</h4>
+                    <p id="user-region">Región: Valles</p>
+                    <select id="sidebar-admin-region"
+                        style="display:block; margin-top: 10px; width: 100%; font-size: 11px; padding: 4px; border-radius: 4px;">
+                        <option value="Aguas">Aguas</option>
+                        <option value="Bosques">Bosques</option>
+                        <option value="Aire">Aire</option>
+                        <option value="Biodiversidad">Biodiversidad</option>
+                        <option value="OAT_y_GR">OAT y GR</option>
+                    </select>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active" data-view="dashboard">
+                        <a href="#"><i class="fas fa-chart-line"></i> <span>Tablero de Control</span></a>
+                    </li>
+                    <li data-view="forms">
+                        <a href="#"><i class="fas fa-edit"></i> <span>Ingreso de Trámites</span></a>
+                    </li>
+                    <li data-view="maestro" id="tab-maestro" style="display: none;">
+                        <a href="#"><i class="fas fa-table"></i> <span>Maestro de Datos</span></a>
+                    </li>
+                    <li data-view="indicadores">
+                        <a href="#"><i class="fas fa-trophy"></i> <span>Indicadores Top 10</span></a>
+                    </li>
+                    <li data-view="reports">
+                        <a href="#"><i class="fas fa-file-alt"></i> <span>Informes</span></a>
+                    </li>
+                    <li data-view="users" id="tab-users" style="display: none;">
+                        <a href="#"><i class="fas fa-users-cog"></i> <span>Autorizar Usuarios</span></a>
+                    </li>
+                    <li class="logout-btn">
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> <span>Cerrar Sesión</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Sistema de Información de Control y Seguimiento</h1>
+                    <p>Módulo de Gestión Ambiental Integrado</p>
+                </div>
+                <div class="header-actions">
+                    <div class="theme-switch">
+                        <i class="fas fa-sun"></i>
+                        <label class="switch">
+                            <input type="checkbox" id="theme-toggle">
+                            <span class="slider round"></span>
+                        </label>
+                        <i class="fas fa-moon"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="view-container">
+                <!-- Dashboard View -->
+                <section id="view-dashboard" class="view active-view">
+                    <div class="stats-grid">
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon info">
+                                <i class="fas fa-folder-open"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3>Total Trámites</h3>
+                                <h2 id="total-tramites">...</h2>
+                                <p class="trend positive"><i class="fas fa-filter"></i> Dependencia actual</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon success">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3>Al Día (Verde)</h3>
+                                <h2 id="total-verdes">...</h2>
+                                <p>En tiempos establecidos</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3>Por Vencer (Amarillo)</h3>
+                                <h2 id="total-amarillos">...</h2>
+                                <p>Requieren atención</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon danger">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3>Vencidos (Rojo)</h3>
+                                <h2 id="total-rojos">...</h2>
+                                <p>Fuera de término</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-section">
+                        <div class="chart-container glass-panel">
+                            <h3>Cumplimiento Semestral de Visitas</h3>
+                            <div class="progress-bars">
+                                <div class="progress-item">
+                                    <div class="progress-label"><span>Concesión Aguas Superficiales</span>
+                                        <span>65%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill warning" style="width: 65%;"></div>
+                                    </div>
+                                </div>
+                                <div class="progress-item">
+                                    <div class="progress-label"><span>Aprovechamiento Forestal</span> <span>90%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill success" style="width: 90%;"></div>
+                                    </div>
+                                </div>
+                                <div class="progress-item">
+                                    <div class="progress-label"><span>Permisos de Vertimiento</span> <span>30%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill danger" style="width: 30%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-container glass-panel">
+                            <h3>Trámites por Dependencia</h3>
+                            <div class="dashboard-table-container">
+                                <table class="dashboard-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Dependencia</th>
+                                            <th>Programados (Total)</th>
+                                            <th>Al Día (Verdes)</th>
+                                            <th>Estado General</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="table-dashboard-body">
+                                        <tr>
+                                            <td colspan="4" style="text-align:center;">Cargando datos...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Forms View -->
+                <section id="view-forms" class="view">
+                    <div class="glass-panel form-panel">
+                        <h2><i class="fas fa-plus-circle"></i> Registrar Acción de Control (F-CS-02-1)</h2>
+                        <form id="tramite-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expediente" style="color: #2e7d32; font-weight: bolder;"><i
+                                            class="fas fa-magic"></i> ID de Flujo de Connector</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-search" style="color:#2e7d32"></i>
+                                        <input type="text" id="expediente"
+                                            placeholder="Escribe el ID (Ej: 2089124) y presiona Tab" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="radicado">N° Radicado</label>
+                                    <input type="text" id="radicado" value="132-0268-2016" readonly>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="permiso">Tipo de Permiso o Autorización</label>
+                                    <select id="permiso" required>
+                                        <option value="">Seleccione...</option>
+                                        <option value="1">CONCESIÓN DE AGUAS SUPERFICIALES (PUEAA)</option>
+                                        <option value="2">CONCESIÓN DE AGUAS SUBTERRÁNEAS (PUEAA)</option>
+                                        <option value="3">PERMISO AMBIENTAL DE VERTIMIENTOS</option>
+                                        <option value="4">PERMISO DE OCUPACIÓN DE CAUCES, PLAYAS Y LECHOS</option>
+                                        <option value="5">PERMISO O AUTORIZACIÓN PARA EL APROVECHAMIENTO FORESTAL DE
+                                            ÁRBOLES AISLADOS</option>
+                                        <option value="6">PERMISO PARA EL APROVECHAMIENTO FORESTAL DE BOSQUES NATURALES
+                                        </option>
+                                        <option value="7">REGISTRO DE PLANTACIONES FORESTALES PROTECTORAS</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fecha-radicado">Fecha Radicado</label>
+                                    <input type="date" id="fecha-radicado" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label for="usuario">Nombre Usuario (Extraído DB Central)</label>
+                                    <input type="text" id="usuario" value="MANUEL ALBERTO ARBOLEDA MURILLO" readonly>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="municipio">Municipio</label>
+                                    <select id="municipio" required>
+                                        <option value="">Cargando municipios...</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tecnico">Técnico/Abogado Asignado</label>
+                                    <select id="tecnico" required>
+                                        <option value="">Cargando equipo de trabajo...</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <hr class="form-divider">
+                            <h3>Cronograma y Tiempos Parciales</h3>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fecha-visita">Realización Visita (Fecha)</label>
+                                    <input type="date" id="fecha-visita">
+                                </div>
+                                <div class="form-group">
+                                    <label for="tiempo-parcial-1">Tiempo Parcial 1 (Días)</label>
+                                    <input type="text" id="tiempo-parcial-1" value="0" readonly
+                                        class="calculated-field">
+                                </div>
+                            </div>
+
+                            <hr class="form-divider">
+                            <h3>Metadatos Adicionales del Connector</h3>
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label for="conec-descripcion">Descripción Original o Proyecto</label>
+                                    <input type="text" id="conec-descripcion" readonly
+                                        placeholder="Se autocompleta conector..."
+                                        style="background-color: #f5f5f5; color: #555;">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="conec-tareas">Actuaciones/Tareas Surtidas</label>
+                                    <input type="text" id="conec-tareas" readonly placeholder="0"
+                                        style="background-color: #f5f5f5; color: #555; text-align: center;">
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary">Limpiar</button>
+                                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Guardar
+                                    Registro SQL</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- View Indicadores -->
+                <section id="view-indicadores" class="view">
+                    <div class="header-section">
+                        <h2><i class="fas fa-trophy"></i> Top 10: Técnicos/Abogados con Mayor Retraso</h2>
+                        <div class="date-filter">
+                            <span>Tablero de Seguimiento de Rendimiento Local</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel" style="margin-top:20px;">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>PUESTO</th>
+                                        <th>Funcionario Responsable</th>
+                                        <th><i class="fas fa-exclamation-circle" style="color:#d32f2f;"></i> Expedientes
+                                            Vencidos (Rojos)</th>
+                                        <th><i class="fas fa-exclamation-triangle" style="color:#f57c00;"></i>
+                                            Expedientes En Riesgo (Amarillos)</th>
+                                        <th>Días Totales de Ineficiencia Acumulada</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-top-retrasos-body">
+                                    <tr>
+                                        <td colspan="5" style="text-align:center;">Cargando indicadores en vivo...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Informes View -->
+                <section id="view-reports" class="view">
+                    <div class="glass-panel form-panel">
+                        <h2><i class="fas fa-file-alt"></i> Informe Inspectivo por Semáforos</h2>
+                        <p>Listado de vida jurídica: Aquí se detallan todos los trámites registrados en la dependencia
+                            clasificados por estado.</p>
+
+                        <div class="filters"
+                            style="margin: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                            <div>
+                                <label for="filter-semaforo" style="font-weight: 600; font-size: 15px;">Filtro de
+                                    Estado: </label>
+                                <select id="filter-semaforo"
+                                    style="padding: 8px; border-radius: 4px; border: 1px solid var(--border-color); font-weight: bold; font-family: 'DM Sans';">
+                                    <option value="todos">Mostrar Todo el Histórico</option>
+                                    <option value="verde">Al Día (Verdes)</option>
+                                    <option value="amarillo">En Alerta (Amarillos)</option>
+                                    <option value="rojo">Vencidos (Rojos)</option>
+                                </select>
+                            </div>
+                            <div class="export-actions">
+                                <button id="export-excel" class="btn btn-primary"
+                                    style="background: #28a745; margin-right: 5px;"><i class="fas fa-file-excel"></i>
+                                    Excel</button>
+                                <button id="export-pdf" class="btn btn-primary"
+                                    style="background: #dc3545; margin-right: 5px;"><i class="fas fa-file-pdf"></i>
+                                    Imprimir / PDF</button>
+                            </div>
+                        </div>
+
+                        <div style="overflow-x: auto; max-height: 500px;" id="tabla-informes-container">
+                            <table class="dashboard-table" style="width: 100%; text-align: left;" id="tabla-exportar">
+                                <thead>
+                                    <tr>
+                                        <th>Expediente</th>
+                                        <th>Permiso</th>
+                                        <th>Radicado</th>
+                                        <th>Abogado/Técnico</th>
+                                        <th>Días Transcurridos</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-informes-body">
+                                    <tr>
+                                        <td colspan="6" style="text-align:center; padding: 15px;">Seleccione un origen
+                                            para cargar el informe...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Maestro de Datos View -->
+                <section id="view-maestro" class="view">
+                    <div class="glass-panel form-panel">
+                        <h2><i class="fas fa-database"></i> Migración y Maestro de Datos</h2>
+                        <p>Desde este módulo puedes cargar la información histórica almacenada en los 11 archivos de
+                            Excel directamente a la nueva base de datos SQL Server.</p>
+
+                        <div class="form-actions" style="margin-top: 25px;">
+                            <button id="btn-migrar-excels" class="btn btn-primary"
+                                style="background: var(--warning); color: #333;">
+                                <i class="fas fa-file-excel"></i> ¡Iniciar Migración de Excels a SQL!
+                            </button>
+                        </div>
+                        <div id="migracion-resultado"
+                            style="margin-top: 15px; font-weight: bold; color: var(--primary-color);"></div>
+                    </div>
+                </section>
+                <!-- Usuarios / Autorizaciones View -->
+                <section id="view-users" class="view">
+                    <div class="glass-panel form-panel">
+                        <h2><i class="fas fa-users-cog"></i> Administración de Usuarios Autorizados</h2>
+                        <p>Añade o revoca permisos a cuentas del Directorio Activo para ingresar a este módulo.</p>
+
+                        <form id="form-user"
+                            style="display: flex; gap: 15px; margin-top: 20px; align-items: flex-end; flex-wrap: wrap;">
+                            <div class="form-group" style="flex: 1; min-width: 250px;">
+                                <label for="u-nombres">Buscar en Directorio Activo (Nombres)</label>
+                                <div style="display: flex; gap: 5px;">
+                                    <input type="text" id="u-nombres" placeholder="Ej: Ana Martinez"
+                                        style="flex: 1; border-radius: 4px; padding: 10px; border: 1px solid #ccc;">
+                                    <button type="button" id="btn-buscar-ad" class="btn btn-secondary"
+                                        style="margin:0; padding: 10px;"><i class="fas fa-search"></i> Buscar</button>
+                                </div>
+                                <div id="ad-results"
+                                    style="display:none; position:absolute; background:white; border:1px solid #ccc; max-height:150px; overflow-y:auto; z-index:100; width: 300px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                                </div>
+                            </div>
+                            <div class="form-group" style="flex: 1; min-width: 250px;">
+                                <label for="u-email">Usuario Corporativo (Autocompletado)</label>
+                                <input type="text" id="u-email" required placeholder="Selecciona desde la búsqueda"
+                                    readonly
+                                    style="width: 100%; border-radius: 4px; padding: 10px; border: 1px solid #ccc; background: #e9ecef; cursor: not-allowed;">
+                            </div>
+                            <div class="form-group" style="flex: 1; min-width: 250px;">
+                                <label for="u-regional">Asignar Regional del Control y Seguimiento</label>
+                                <select id="u-regional"
+                                    style="width: 100%; border-radius: 4px; padding: 10px; border: 1px solid #ccc;">
+                                    <option value="Aguas">Aguas</option>
+                                    <option value="Aire">Aire</option>
+                                    <option value="Bosques">Bosques</option>
+                                    <option value="OAT_y_GR">OAT_y_GR</option>
+                                    <option value="Licencias_y_Permisos">Licencias y Permisos</option>
+                                    <option value="Biodiversidad">Biodiversidad</option>
+                                    <option value="Valles">Valles</option>
+                                    <option value="Porce">Porce NUS</option>
+                                    <option value="Paramo">Páramo</option>
+                                    <option value="Servicio_Cliente">Servicio Cliente</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
+                                <input type="checkbox" id="u-admin" style="width: 20px; height: 20px;">
+                                <label for="u-admin" style="font-weight:bold; margin:0">Es Administrador(a)</label>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary" style="margin-bottom:0;"><i
+                                        class="fas fa-plus"></i> Guardar Permiso</button>
+                            </div>
+                        </form>
+
+                        <div style="overflow-x: auto; max-height: 400px; margin-top: 20px;">
+                            <table class="dashboard-table" style="width: 100%; text-align: left;">
+                                <thead>
+                                    <tr>
+                                        <th>Usuario</th>
+                                        <th>Nombres</th>
+                                        <th>Regional / Dominio</th>
+                                        <th>Permisos</th>
+                                        <th>Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-users-body">
+                                    <tr>
+                                        <td colspan="5" style="text-align:center;">Cargando usuarios autorizados...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Login Overlay -->
+    <div id="login-overlay" class="login-overlay active">
+        <div class="login-card glass-panel">
+            <img src="img/logo.png" alt="CORNARE Logo" class="login-logo">
+            <h2>Bienvenido a Control y Seguimiento</h2>
+            <p>Por favor inicia sesión con tu cuenta de correo corporativo para continuar.</p>
+
+            <div class="login-form">
+                <div class="form-group" style="margin-bottom: 20px; text-align: left;">
+                    <label for="mock-email"
+                        style="font-weight: 600; font-size: 14px; margin-bottom: 5px; display: block;">Usuario
+                        Corporativo (Dominio)</label>
+                    <input type="text" id="mock-email"
+                        style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid var(--border-color); margin-bottom: 15px;"
+                        placeholder="Ej: CORNARE\oarango" value="CORNARE\oarango">
+
+                    <label for="mock-password"
+                        style="font-weight: 600; font-size: 14px; margin-bottom: 5px; display: block;">Clave de
+                        Red:</label>
+                    <input type="password" id="mock-password"
+                        style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid var(--border-color);"
+                        placeholder="Ingrese su clave">
+                </div>
+
+                <button id="btn-google-login" class="btn btn-primary" style="width: 100%; font-size: 16px;">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión en Control y Seguimiento
+                </button>
+                <p class="login-hint">Solo cuentas autorizadas bajo dominios @cornare.gov.co</p>
+                <hr>
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 15px;">Entorno de Acceso Especial
+                    Concedido a: <b>oarangog@gmail.com</b></p>
+                <div class="form-group" style="margin-top:15px; display:none;" id="dependencia-selector-group">
+                    <label for="dependencia-login">Selecciona tu Regional / Dependencia:</label>
+                    <select id="dependencia-login"
+                        style="width: 100%; padding: 10px; border-radius: 5px; margin-top:8px;">
+                        <option value="Aguas">Subdirección de Recursos Naturales - Aguas</option>
+                        <option value="Aire">Subdirección de Recursos Naturales - Aire</option>
+                        <option value="Bosques">Subdirección de Recursos Naturales - Bosques</option>
+                        <option value="OAT_y_GR">Ordenamiento Ambiental Territorial y Gestión del Riesgo</option>
+                        <option value="Licencias_y_Permisos">Oficina Licencias y Permisos Ambientales</option>
+                        <option value="Biodiversidad">Oficina gestión de la biodiversidad APSE</option>
+                        <option value="Paramo">Regional Páramo</option>
+                        <option value="Porce">Regional Porce Nus</option>
+                        <option value="Recurso_Hidrico">Recurso Hídrico</option>
+                        <option value="Servicio_Cliente">Servicio al Cliente</option>
+                        <option value="Valles">Regional Valles de San Nicolás</option>
+                    </select>
+                    <button id="btn-enter-app" class="btn btn-primary" style="width: 100%; margin-top:15px;">Ingresar al
+                        Sistema</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

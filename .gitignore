@@ -1,0 +1,26 @@
+# Ignorar archivos temporales, binarios y paquetes de C# (.NET Core)
+Backend/bin/
+Backend/obj/
+DeployAPI/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vscode/
+.idea/
+
+# No subir Excels pesados (los datos sensibles de usuarios/tickets)
+*.xlsx
+*.xls
+*.csv
+
+# No subir volcados JSON gigantes ni temporales
+*.json
+
+# Excepciones que sí necesitamos subir (si quieres preservar algo particular luego):
+!appsettings.json
+
+# Entornos virtuales de Python o caches
+__pycache__/
+*.pyc
+
